@@ -1,0 +1,6 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { --font-mono: "JetBrains Mono", ui-monospace, monospace; }
+html, body { background: #05070d; color: #e5e7eb; }
