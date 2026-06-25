@@ -25,3 +25,15 @@ export interface ConcentrationResult {
   label: "Diversified" | "Moderate" | "Concentrated";
   windowMonths: number;
 }
+
+export interface ForecastPoint {
+  month: string;
+  mrrCents: number;
+  lowCents: number;
+  highCents: number;
+}
+export interface ForecastResult {
+  lastMrrCents: number;
+  avgGrowthPct: number;
+  projection: ForecastPoint[];
+}
