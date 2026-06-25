@@ -43,12 +43,13 @@ export function generateDataset(): Dataset {
       out.push({ id: `${label}-${vendor}-${dayN}-${out.length}`, date: day(dayN), vendor, category, amountCents });
 
     // Payroll: ramps with headcount; a deliberate step-up for two senior hires in the last 3 months.
-    const seniorHires = i >= 15 ? 15_000_00 : 0;
-    const payroll = jitter(62_000_00 + i * 1_500_00 + seniorHires, 0.02);
+    const seniorHires = i >= 15 ? 6_000_00 : 0;
+    const payroll = jitter(37_000_00 + i * 1_000_00 + seniorHires, 0.02);
     push("Gusto Payroll", "payroll", payroll, 1);
 
-    // Cloud (AWS): ~$5.5k baseline, climbing, then a 3x spike in the final two months.
-    const cloudBase = 5_500_00 + i * 200_00;
+    // Cloud (AWS): heavy, climbing baseline, then a 3x spike in the final two months —
+    // runaway cloud spend makes AWS the single biggest vendor and the concentration risk.
+    const cloudBase = 26_000_00 + i * 600_00;
     const cloud = i >= 16 ? jitter(cloudBase * 3, 0.05) : jitter(cloudBase, 0.06);
     push("Amazon Web Services", "cloud", cloud, 3);
 
