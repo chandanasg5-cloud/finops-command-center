@@ -37,3 +37,13 @@ export interface ForecastResult {
   avgGrowthPct: number;
   projection: ForecastPoint[];
 }
+
+export type AnomalyKind = "duplicate" | "spike" | "outlier";
+export interface Anomaly {
+  kind: AnomalyKind;
+  severity: "critical" | "warning";
+  vendor: string;
+  date: string;
+  amountCents: number;
+  reason: string;
+}
