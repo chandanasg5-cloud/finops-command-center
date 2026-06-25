@@ -4,3 +4,11 @@ export interface RunwayResult {
   months: number;         // Infinity if not burning
   zeroCashDate: string | null;
 }
+
+export interface CategorySpend { category: string; amountCents: number }
+export interface BurnResult {
+  grossBurnCents: number;
+  netBurnCents: number;
+  momChangePct: number;
+  byCategory: CategorySpend[];
+}
