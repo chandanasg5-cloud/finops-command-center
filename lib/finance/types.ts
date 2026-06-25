@@ -12,3 +12,16 @@ export interface BurnResult {
   momChangePct: number;
   byCategory: CategorySpend[];
 }
+
+export interface VendorShare {
+  vendor: string;
+  amountCents: number;
+  share: number;
+  flagged: boolean;
+}
+export interface ConcentrationResult {
+  vendors: VendorShare[];
+  hhi: number;
+  label: "Diversified" | "Moderate" | "Concentrated";
+  windowMonths: number;
+}
