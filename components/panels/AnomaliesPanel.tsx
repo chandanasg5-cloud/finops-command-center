@@ -2,6 +2,7 @@
 import { Panel } from "../ui/Panel";
 import { formatUSD } from "@/lib/finance/money";
 import type { Anomaly } from "@/lib/finance/types";
+import { anomaliesPanelContext } from "@/lib/analyst/glossary";
 
 const dot: Record<Anomaly["severity"], string> = {
   critical: "bg-accent-rose shadow-[0_0_10px_#fb7185]",
@@ -10,7 +11,7 @@ const dot: Record<Anomaly["severity"], string> = {
 
 export default function AnomaliesPanel({ anomalies }: { anomalies: Anomaly[] }) {
   return (
-    <Panel title="Payment Anomalies" accent="amber">
+    <Panel title="Payment Anomalies" accent="amber" {...anomaliesPanelContext({ anomalies } as never)}>
       <div className="space-y-3">
         {anomalies.length === 0 && <p className="text-sm text-slate-400">No anomalies detected.</p>}
         {anomalies.map((a, i) => (

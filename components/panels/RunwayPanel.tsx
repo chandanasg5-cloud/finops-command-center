@@ -4,11 +4,13 @@ import { Panel } from "../ui/Panel";
 import { formatUSD } from "@/lib/finance/money";
 import type { MonthPoint } from "@/lib/data/types";
 import type { RunwayResult } from "@/lib/finance/types";
+import { runwayPanelContext } from "@/lib/analyst/glossary";
 
 export default function RunwayPanel({ months, runway }: { months: MonthPoint[]; runway: RunwayResult }) {
   const data = months.map((m) => ({ month: m.month.slice(2), cash: m.cashCents / 100 }));
   return (
-    <Panel title="Cash Runway" accent={runway.months < 9 ? "rose" : "cyan"}>
+    <Panel title="Cash Runway" accent={runway.months < 9 ? "rose" : "cyan"}
+      {...runwayPanelContext({ runway } as never)}>
       <div className="mb-3 flex items-end gap-6">
         <div>
           <div className="text-4xl font-semibold text-slate-50 tnum">{runway.months.toFixed(1)}<span className="ml-1 text-base text-slate-400">months</span></div>

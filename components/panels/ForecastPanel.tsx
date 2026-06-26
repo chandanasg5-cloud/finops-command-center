@@ -4,6 +4,7 @@ import { Panel } from "../ui/Panel";
 import { formatUSD } from "@/lib/finance/money";
 import type { MonthPoint } from "@/lib/data/types";
 import type { ForecastResult } from "@/lib/finance/types";
+import { forecastPanelContext } from "@/lib/analyst/glossary";
 
 export default function ForecastPanel({ months, forecast }: { months: MonthPoint[]; forecast: ForecastResult }) {
   const history = months.slice(-6).map((m) => ({ month: m.month.slice(2), mrr: m.mrrCents / 100 }));
@@ -12,7 +13,7 @@ export default function ForecastPanel({ months, forecast }: { months: MonthPoint
   }));
   const data = [...history, ...future];
   return (
-    <Panel title="Revenue Forecast" accent="emerald">
+    <Panel title="Revenue Forecast" accent="emerald" {...forecastPanelContext({ forecast } as never)}>
       <div className="mb-3">
         <div className="text-3xl font-semibold text-slate-50 tnum">{formatUSD(forecast.lastMrrCents, { compact: true })}</div>
         <div className="text-xs text-slate-400">MRR · +{(forecast.avgGrowthPct * 100).toFixed(1)}%/mo · 6-mo proj {formatUSD(forecast.projection[5].mrrCents, { compact: true })}</div>
