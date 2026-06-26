@@ -4,6 +4,10 @@ import type { Metrics } from "@/lib/finance/metrics";
 import { formatUSD } from "@/lib/finance/money";
 import { CountUp } from "./ui/CountUp";
 import { Sparkline } from "./ui/Sparkline";
+import { HoverCard } from "./ui/HoverCard";
+import {
+  cashContext, runwayContext, netBurnContext, mrrContext,
+} from "@/lib/analyst/glossary";
 
 function Card({
   label, valueNode, sub, spark, stroke, delay,
@@ -34,18 +38,26 @@ export function KpiBar({
   const months = metrics.runway.months;
   return (
     <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-      <Card label="Cash on hand" stroke="#22d3ee" delay={0.05} spark={cashSeries}
-        valueNode={<CountUp value={metrics.runway.cashCents} format={(n) => formatUSD(n, { compact: true })} />}
-        sub="vs $6.0M raised" />
-      <Card label="Runway" stroke={months < 9 ? "#fb7185" : "#34d399"} delay={0.12} spark={cashSeries}
-        valueNode={<><CountUp value={months} format={(n) => n.toFixed(1)} /> mo</>}
-        sub={`zero-cash ${metrics.runway.zeroCashDate ?? "—"}`} />
-      <Card label="Net burn / mo" stroke="#fbbf24" delay={0.19} spark={mrrSeries}
-        valueNode={<CountUp value={metrics.runway.netBurnCents} format={(n) => formatUSD(n, { compact: true })} />}
-        sub={`${metrics.burn.momChangePct >= 0 ? "+" : ""}${Math.round(metrics.burn.momChangePct * 100)}% MoM`} />
-      <Card label="MRR" stroke="#34d399" delay={0.26} spark={mrrSeries}
-        valueNode={<CountUp value={metrics.forecast.lastMrrCents} format={(n) => formatUSD(n, { compact: true })} />}
-        sub={`+${(metrics.forecast.avgGrowthPct * 100).toFixed(1)}% / mo`} />
+      <HoverCard {...cashContext(metrics)}>
+        <Card label="Cash on hand" stroke="#22d3ee" delay={0.05} spark={cashSeries}
+          valueNode={<CountUp value={metrics.runway.cashCents} format={(n) => formatUSD(n, { compact: true })} />}
+          sub="vs $6.0M raised" />
+      </HoverCard>
+      <HoverCard {...runwayContext(metrics)}>
+        <Card label="Runway" stroke={months < 9 ? "#fb7185" : "#34d399"} delay={0.12} spark={cashSeries}
+          valueNode={<><CountUp value={months} format={(n) => n.toFixed(1)} /> mo</>}
+          sub={`zero-cash ${metrics.runway.zeroCashDate ?? "—"}`} />
+      </HoverCard>
+      <HoverCard {...netBurnContext(metrics)}>
+        <Card label="Net burn / mo" stroke="#fbbf24" delay={0.19} spark={mrrSeries}
+          valueNode={<CountUp value={metrics.runway.netBurnCents} format={(n) => formatUSD(n, { compact: true })} />}
+          sub={`${metrics.burn.momChangePct >= 0 ? "+" : ""}${Math.round(metrics.burn.momChangePct * 100)}% MoM`} />
+      </HoverCard>
+      <HoverCard {...mrrContext(metrics)}>
+        <Card label="MRR" stroke="#34d399" delay={0.26} spark={mrrSeries}
+          valueNode={<CountUp value={metrics.forecast.lastMrrCents} format={(n) => formatUSD(n, { compact: true })} />}
+          sub={`+${(metrics.forecast.avgGrowthPct * 100).toFixed(1)}% / mo`} />
+      </HoverCard>
     </div>
   );
 }
