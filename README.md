@@ -1,5 +1,7 @@
 # Northwind AI — FinOps Command Center
 
+**🔗 Live demo: https://finops-command-center.vercel.app/**
+
 A finance command center for an early-stage startup that turns raw financial data
 into decisions. One screen answers the questions that keep founders up at night:
 **How long until we run out of cash? Where is the money going? Is anything going wrong?**
