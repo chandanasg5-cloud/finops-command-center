@@ -81,9 +81,11 @@ app shell with five routes. No new runtime dependencies.
 ## New engine modules (pure, no React, no I/O)
 
 - `lib/scenario/apply.ts` — `applyScenario(dataset, params): Dataset`. Transforms
-  the dataset (scale spend, adjust MRR growth, inject one-time cash event) so the
-  existing runway/forecast/metrics functions run on it *unmodified*. Params type:
-  `{ spendPct: number; growthDeltaPct: number; oneTimeCents: number; oneTimeMonth: string }`.
+  the dataset (scale go-forward spend, inject a one-time cash event at the latest
+  month) so the existing runway/forecast functions run on it *unmodified*; the MRR
+  growth delta rides through a new optional `computeForecast` parameter. Params
+  type: `{ spendPct: number; growthDeltaPct: number; oneTimeCents: number }` —
+  positive `oneTimeCents` is an injection, negative a cost.
 - `lib/scenario/params.ts` — encode/decode scenario params to/from URL query
   strings, with clamping and defaults (invalid input degrades to baseline).
 - `lib/finance/vendorSeries.ts` — per-vendor monthly spend time series.
