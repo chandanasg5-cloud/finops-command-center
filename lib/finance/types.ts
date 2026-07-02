@@ -40,6 +40,7 @@ export interface ForecastResult {
 
 export type AnomalyKind = "duplicate" | "spike" | "outlier";
 export interface Anomaly {
+  id: string;          // `${kind}|${vendor}|${date}|${amountCents}` — stable across runs
   kind: AnomalyKind;
   severity: "critical" | "warning";
   vendor: string;
