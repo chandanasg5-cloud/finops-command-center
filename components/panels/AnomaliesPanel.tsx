@@ -11,7 +11,8 @@ const dot: Record<Anomaly["severity"], string> = {
 
 export default function AnomaliesPanel({ anomalies }: { anomalies: Anomaly[] }) {
   return (
-    <Panel title="Payment Anomalies" accent="amber" {...anomaliesPanelContext({ anomalies } as never)}>
+    <Panel title="Payment Anomalies" accent="amber" href="/anomalies" linkLabel="review"
+      {...anomaliesPanelContext({ anomalies } as never)}>
       <div className="space-y-3">
         {anomalies.length === 0 && <p className="text-sm text-slate-400">No anomalies detected.</p>}
         {anomalies.map((a, i) => (
