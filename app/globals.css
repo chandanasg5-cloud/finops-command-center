@@ -38,6 +38,14 @@ body::before {
 
 .tnum { font-variant-numeric: tabular-nums; }
 
+:focus-visible {
+  outline: 2px solid rgba(34, 211, 238, 0.6);
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+input[type="range"] { accent-color: #22d3ee; }
+
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }
 }

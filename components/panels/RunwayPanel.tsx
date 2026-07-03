@@ -10,6 +10,7 @@ export default function RunwayPanel({ months, runway }: { months: MonthPoint[]; 
   const data = months.map((m) => ({ month: m.month.slice(2), cash: m.cashCents / 100 }));
   return (
     <Panel title="Cash Runway" accent={runway.months < 9 ? "rose" : "cyan"}
+      href="/forecast" linkLabel="scenarios"
       {...runwayPanelContext({ runway } as never)}>
       <div className="mb-3 flex items-end gap-6">
         <div>

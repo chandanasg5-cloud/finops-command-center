@@ -4,6 +4,9 @@ import { formatUSD } from "./money";
 
 const month = (t: Transaction) => t.date.slice(0, 7);
 
+const anomalyId = (kind: string, vendor: string, date: string, amountCents: number) =>
+  `${kind}|${vendor}|${date}|${amountCents}`;
+
 export function detectAnomalies(ds: Dataset): Anomaly[] {
   const claimed = new Set<string>();          // transaction ids already explained
   const anomalies: Anomaly[] = [];
@@ -20,6 +23,7 @@ export function detectAnomalies(ds: Dataset): Anomaly[] {
       const t = list[list.length - 1];
       claimed.add(t.id);
       anomalies.push({
+        id: anomalyId("duplicate", t.vendor, t.date, t.amountCents),
         kind: "duplicate", severity: "critical", vendor: t.vendor, date: t.date,
         amountCents: t.amountCents,
         reason: `Charged ${list.length}× for ${formatUSD(t.amountCents)} in ${month(t)} — likely a duplicate payment.`,
@@ -41,6 +45,7 @@ export function detectAnomalies(ds: Dataset): Anomaly[] {
     const avg = priors.reduce((a, b) => a + b, 0) / priors.length;
     if (avg > 0 && latest >= avg * 2.5) {
       anomalies.push({
+        id: anomalyId("spike", vendor, `${latestMonth}-28`, latest),
         kind: "spike", severity: "warning", vendor, date: `${latestMonth}-28`,
         amountCents: latest,
         reason: `${vendor} spend hit ${formatUSD(latest)} in ${latestMonth} — ${(latest / avg).toFixed(1)}× its trailing average.`,
@@ -63,6 +68,7 @@ export function detectAnomalies(ds: Dataset): Anomaly[] {
       if (!claimed.has(t.id) && t.amountCents > mean + 3 * std) {
         claimed.add(t.id);
         anomalies.push({
+          id: anomalyId("outlier", t.vendor, t.date, t.amountCents),
           kind: "outlier", severity: "warning", vendor: t.vendor, date: t.date,
           amountCents: t.amountCents,
           reason: `${formatUSD(t.amountCents)} to ${t.vendor} is far above typical ${t.category} spend.`,

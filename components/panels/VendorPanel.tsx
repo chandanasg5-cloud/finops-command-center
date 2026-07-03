@@ -8,7 +8,8 @@ export default function VendorPanel({ concentration }: { concentration: Concentr
   const labelColor = concentration.label === "Concentrated" ? "text-accent-rose"
     : concentration.label === "Moderate" ? "text-accent-amber" : "text-accent-emerald";
   return (
-    <Panel title="Vendor Concentration Risk" accent="rose" {...vendorPanelContext({ concentration } as never)}>
+    <Panel title="Vendor Concentration Risk" accent="rose" href="/vendors" linkLabel="vendors"
+      {...vendorPanelContext({ concentration } as never)}>
       <div className="mb-4 flex items-baseline gap-3">
         <span className={`text-2xl font-semibold ${labelColor}`}>{concentration.label}</span>
         <span className="text-xs text-slate-400 tnum">HHI {concentration.hhi.toFixed(2)}</span>

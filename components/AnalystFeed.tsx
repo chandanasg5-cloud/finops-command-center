@@ -1,8 +1,17 @@
 "use client";
 import { useState } from "react";
+import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import type { Insight } from "@/lib/analyst/types";
 import type { QA } from "@/lib/analyst/questions";
+
+const moduleLink: Record<Insight["module"], { href: string; label: string }> = {
+  runway: { href: "/forecast", label: "run scenarios" },
+  burn: { href: "/transactions", label: "see transactions" },
+  vendor: { href: "/vendors", label: "explore vendors" },
+  revenue: { href: "/forecast", label: "see forecast" },
+  anomaly: { href: "/anomalies", label: "review anomaly" },
+};
 
 const sevStyle: Record<Insight["severity"], string> = {
   critical: "border-accent-rose/40 text-accent-rose",
@@ -38,6 +47,12 @@ export function AnalystFeed({ insights, qa }: { insights: Insight[]; qa: QA[] })
               <span className="text-[10px] uppercase tracking-widest opacity-70">{ins.severity}</span>
             </div>
             <p className="mt-1 text-sm leading-relaxed text-slate-300">{ins.detail}</p>
+            <Link
+              href={moduleLink[ins.module].href}
+              className="mt-2 inline-block text-[11px] text-slate-500 transition hover:text-accent-cyan"
+            >
+              {moduleLink[ins.module].label} →
+            </Link>
           </motion.article>
         ))}
       </div>

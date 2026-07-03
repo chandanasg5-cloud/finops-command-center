@@ -7,13 +7,14 @@ function nextMonth(month: string, step: number): string {
   return `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, "0")}`;
 }
 
-export function computeForecast(ds: Dataset, horizon = 6): ForecastResult {
+export function computeForecast(ds: Dataset, horizon = 6, growthDeltaPct = 0): ForecastResult {
   const mrr = ds.months.map(m => m.mrrCents);
   const deltas: number[] = [];
   for (let i = Math.max(1, mrr.length - 3); i < mrr.length; i++) {
     deltas.push(mrr[i] / mrr[i - 1] - 1);
   }
-  const avgGrowthPct = deltas.length ? deltas.reduce((a, b) => a + b, 0) / deltas.length : 0;
+  const avgGrowthPct =
+    (deltas.length ? deltas.reduce((a, b) => a + b, 0) / deltas.length : 0) + growthDeltaPct;
 
   const lastMonth = ds.months[ds.months.length - 1].month;
   const lastMrrCents = mrr[mrr.length - 1];

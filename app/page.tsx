@@ -4,6 +4,7 @@ import { buildInsights } from "@/lib/analyst/insights";
 import { presetQuestions } from "@/lib/analyst/questions";
 import { KpiBar } from "@/components/KpiBar";
 import { AnalystFeed } from "@/components/AnalystFeed";
+import { PageTitle } from "@/components/shell/PageTitle";
 import RunwayPanel from "@/components/panels/RunwayPanel";
 import BurnPanel from "@/components/panels/BurnPanel";
 import VendorPanel from "@/components/panels/VendorPanel";
@@ -18,17 +19,8 @@ export default function Page() {
   const mrrSeries = dataset.months.map((m) => m.mrrCents);
 
   return (
-    <main className="relative mx-auto max-w-7xl px-5 py-8 sm:px-8">
-      <header className="relative z-10 mb-7 flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h1 className="text-2xl font-semibold tracking-tight text-slate-50">Northwind AI</h1>
-          <p className="text-xs uppercase tracking-[0.22em] text-slate-500">FinOps Command Center</p>
-        </div>
-        <div className="text-right text-xs text-slate-500">
-          <div>as of {dataset.asOf}</div>
-          <div className="text-accent-emerald">● live</div>
-        </div>
-      </header>
+    <main className="relative">
+      <PageTitle title="Overview" sub="cash · burn · risk at a glance" />
 
       <div className="space-y-5">
         <KpiBar metrics={metrics} cashSeries={cashSeries} mrrSeries={mrrSeries} />
@@ -41,10 +33,6 @@ export default function Page() {
           <AnomaliesPanel anomalies={metrics.anomalies} />
         </div>
       </div>
-
-      <footer className="relative z-10 mt-10 text-center text-[11px] text-slate-600">
-        Synthetic data · deterministic analyst · built as a portfolio demo
-      </footer>
     </main>
   );
 }

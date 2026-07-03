@@ -13,7 +13,8 @@ export default function ForecastPanel({ months, forecast }: { months: MonthPoint
   }));
   const data = [...history, ...future];
   return (
-    <Panel title="Revenue Forecast" accent="emerald" {...forecastPanelContext({ forecast } as never)}>
+    <Panel title="Revenue Forecast" accent="emerald" href="/forecast" linkLabel="scenarios"
+      {...forecastPanelContext({ forecast } as never)}>
       <div className="mb-3">
         <div className="text-3xl font-semibold text-slate-50 tnum">{formatUSD(forecast.lastMrrCents, { compact: true })}</div>
         <div className="text-xs text-slate-400">MRR · +{(forecast.avgGrowthPct * 100).toFixed(1)}%/mo · 6-mo proj {formatUSD(forecast.projection[5].mrrCents, { compact: true })}</div>

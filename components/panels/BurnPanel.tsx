@@ -9,7 +9,8 @@ const COLORS = ["#22d3ee", "#34d399", "#fbbf24", "#a78bfa", "#fb7185", "#60a5fa"
 export default function BurnPanel({ burn }: { burn: BurnResult }) {
   const total = burn.byCategory.reduce((s, c) => s + c.amountCents, 0) || 1;
   return (
-    <Panel title="Burn Rate" accent="amber" {...burnPanelContext({ burn } as never)}>
+    <Panel title="Burn Rate" accent="amber" href="/transactions" linkLabel="transactions"
+      {...burnPanelContext({ burn } as never)}>
       <div className="mb-4 flex items-end justify-between">
         <div>
           <div className="text-3xl font-semibold text-slate-50 tnum">{formatUSD(burn.netBurnCents, { compact: true })}</div>
